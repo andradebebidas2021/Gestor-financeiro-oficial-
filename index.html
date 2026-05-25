@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Control</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+      min-height:100vh;
+      color:#fff;
+      padding:20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .topo{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+    }
+
+    .titulo h1{
+      font-size:2rem;
+      font-weight:700;
+    }
+
+    .titulo p{
+      color:#cbd5e1;
+      margin-top:5px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin-bottom:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+      padding:22px;
+      border-radius:22px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+    }
+
+    .card h3{
+      font-size:1rem;
+      color:#cbd5e1;
+      margin-bottom:10px;
+      font-weight:500;
+    }
+
+    .card .valor{
+      font-size:1.8rem;
+      font-weight:700;
+    }
+
+    .entrada{
+      border-left:6px solid #22c55e;
+    }
+
+    .saida{
+      border-left:6px solid #ef4444;
+    }
+
+    .saldo{
+      border-left:6px solid #3b82f6;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:350px 1fr;
+      gap:20px;
+    }
+
+    .painel{
+      background:rgba(255,255,255,0.08);
+      border-radius:24px;
+      padding:24px;
+      backdrop-filter:blur(10px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .painel h2{
+      margin-bottom:20px;
+      font-size:1.4rem;
+    }
+
+    .campo{
+      margin-bottom:16px;
+    }
+
+    .campo label{
+      display:block;
+      margin-bottom:7px;
+      color:#e2e8f0;
+      font-size:0.95rem;
+    }
+
+    .campo input,
+    .campo select{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:14px;
+      background:#0f172a;
+      color:#fff;
+      font-size:1rem;
+      outline:none;
+    }
+
+    .btn{
+      width:100%;
+      border:none;
+      padding:15px;
+      border-radius:15px;
+      background:linear-gradient(135deg,#2563eb,#3b82f6);
+      color:#fff;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      opacity:0.9;
+      transform:scale(1.02);
+    }
+
+    .box-apoio{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:flex-end;
+      max-width:380px;
+    }
+
+    .texto-apoio{
+      color:#e2e8f0;
+      font-size:0.95rem;
+      line-height:1.5;
+      text-align:right;
+      background:rgba(255,255,255,0.06);
+      padding:14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .btn-apoio{
+      position:relative;
+      overflow:hidden;
+      text-decoration:none;
+      background:linear-gradient(135deg,#22c55e,#16a34a);
+      color:#fff;
+      padding:14px 22px;
+      border-radius:16px;
+      font-weight:700;
+      box-shadow:0 8px 20px rgba(0,0,0,0.25);
+      transition:0.3s;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-width:250px;
+    }
+
+    .btn-apoio:hover{
+      transform:translateY(-3px) scale(1.02);
+      opacity:0.95;
+      box-shadow:0 10px 25px rgba(34,197,94,0.4);
+    }
+
+    .btn-apoio::after{
+      content:'';
+      position:absolute;
+      top:0;
+      left:-120%;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,0.2);
+      transform:skewX(-25deg);
+      transition:0.7s;
+    }
+
+    .btn-apoio:hover::after{
+      left:120%;
+    }
+
+    .lista{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      max-height:600px;
+      overflow:auto;
+      padding-right:5px;
+    }
+
+    .transacao{
+      background:#0f172a;
+      border-radius:18px;
+      padding:16px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      flex-wrap:wrap;
+      border-left:5px solid;
+    }
+
+    .transacao.entrada-item{
+      border-color:#22c55e;
+    }
+
+    .transacao.saida-item{
+      border-color:#ef4444;
+    }
+
+    .transacao h4{
+      font-size:1rem;
+      margin-bottom:5px;
+    }
+
+    .transacao small{
+      color:#94a3b8;
+    }
+
+    .valor-box{
+      text-align:right;
+    }
+
+    .valor-box p{
+      font-size:1.1rem;
+      font-weight:700;
+    }
+
+    .positivo{
+      color:#22c55e;
+    }
+
+    .negativo{
+      color:#ef4444;
+    }
+
+    .acoes{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .btn-editar{
+      background:#f59e0b;
+      border:none;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:0.9rem;
+      font-weight:600;
+    }
+
+    .vazio{
+      text-align:center;
+      color:#94a3b8;
+      margin-top:40px;
+    }
+
+    @media(max-width:900px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:900px){
+      .box-apoio{
+        align-items:stretch;
+        max-width:100%;
+      }
+
+      .texto-apoio{
+        text-align:center;
+      }
+    }
+
+    @media(max-width:600px){
+      .titulo h1{
+        font-size:1.5rem;
+      }
+
+      .card .valor{
+        font-size:1.4rem;
+      }
+
+      .painel{
+        padding:18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="topo">
+    <div class="titulo">
+      <h1>💰 Gestão Financeira</h1>
+      <p>Controle suas entradas e saídas de forma simples.</p>
+    </div>
+
+    <div class="box-apoio">
+      <p class="texto-apoio">
+        ❤️ Seu apoio mantém este projeto gratuito, em constante evolução e com novas funcionalidades para todos.
+        Contribua e ajude nosso sistema a continuar crescendo.
+      </p>
+
+      <a href="https://payment-link-v3.ton.com.br/pl_zjRE9QkY5pXmJjKS6foxd7OnN4ZrGlK0" target="_blank" class="btn-apoio">
+        🚀 Apoiar Projeto via Ton
+      </a>
+    </div>
+  </div>
+
+  <div class="cards">
+
+    <div class="card entrada">
+      <h3>Entradas</h3>
+      <div class="valor" id="totalEntradas">R$ 0,00</div>
+    </div>
+
+    <div class="card saida">
+      <h3>Saídas</h3>
+      <div class="valor" id="totalSaidas">R$ 0,00</div>
+    </div>
+
+    <div class="card saldo">
+      <h3>Saldo Atual</h3>
+      <div class="valor" id="saldoTotal">R$ 0,00</div>
+    </div>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="painel">
+      <h2>Nova Transação</h2>
+
+      <div class="campo">
+        <label>Descrição</label>
+        <input type="text" id="descricao" placeholder="Ex: Venda de produto">
+      </div>
+
+      <div class="campo">
+        <label>Valor</label>
+        <input type="number" id="valor" placeholder="0.00">
+      </div>
+
+      <div class="campo">
+        <label>Tipo</label>
+        <select id="tipo">
+          <option value="entrada">Entrada</option>
+          <option value="saida">Saída</option>
+        </select>
+      </div>
+
+      <button class="btn" onclick="adicionarTransacao()">
+        Adicionar Transação
+      </button>
+    </div>
+
+    <div class="painel">
+      <h2>Histórico</h2>
+
+      <div class="lista" id="listaTransacoes">
+        <div class="vazio">Nenhuma transação adicionada.</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  let transacoes = JSON.parse(localStorage.getItem('transacoes')) || [];
+
+  function salvarDados(){
+    localStorage.setItem('transacoes', JSON.stringify(transacoes));
+  }
+
+  function formatar(valor){
+    return valor.toLocaleString('pt-BR', {
+      style:'currency',
+      currency:'BRL'
+    });
+  }
+
+  function atualizarResumo(){
+
+    const entradas = transacoes
+      .filter(t => t.tipo === 'entrada')
+      .reduce((acc, item) => acc + item.valor, 0);
+
+    const saidas = transacoes
+      .filter(t => t.tipo === 'saida')
+      .reduce((acc, item) => acc + item.valor, 0);
+
+    const saldo = entradas - saidas;
+
+    document.getElementById('totalEntradas').innerText = formatar(entradas);
+    document.getElementById('totalSaidas').innerText = formatar(saidas);
+    document.getElementById('saldoTotal').innerText = formatar(saldo);
+  }
+
+  function renderizarTransacoes(){
+
+    const lista = document.getElementById('listaTransacoes');
+
+    lista.innerHTML = '';
+
+    if(transacoes.length === 0){
+      lista.innerHTML = '<div class="vazio">Nenhuma transação adicionada.</div>';
+      return;
+    }
+
+    [...transacoes].reverse().forEach((transacao, indexReverso) => {
+
+      const index = transacoes.length - 1 - indexReverso;
+
+      const div = document.createElement('div');
+
+      div.className = `transacao ${transacao.tipo === 'entrada' ? 'entrada-item' : 'saida-item'}`;
+
+      div.innerHTML = `
+        <div>
+          <h4>${transacao.descricao}</h4>
+          <small>${transacao.data}</small>
+        </div>
+
+        <div class="valor-box">
+          <p class="${transacao.tipo === 'entrada' ? 'positivo' : 'negativo'}">
+            ${transacao.tipo === 'entrada' ? '+' : '-'} ${formatar(transacao.valor)}
+          </p>
+
+          <div class="acoes">
+            <button class="btn-editar" onclick="editarTransacao(${index})">
+              Editar
+            </button>
+          </div>
+        </div>
+      `;
+
+      lista.appendChild(div);
+    });
+  }
+
+  function adicionarTransacao(){
+
+    const descricao = document.getElementById('descricao').value.trim();
+    const valor = parseFloat(document.getElementById('valor').value);
+    const tipo = document.getElementById('tipo').value;
+
+    if(descricao === '' || isNaN(valor) || valor <= 0){
+      alert('Preencha todos os campos corretamente!');
+      return;
+    }
+
+    const novaTransacao = {
+      descricao,
+      valor,
+      tipo,
+      data: new Date().toLocaleString('pt-BR')
+    };
+
+    transacoes.push(novaTransacao);
+
+    salvarDados();
+    atualizarResumo();
+    renderizarTransacoes();
+
+    document.getElementById('descricao').value = '';
+    document.getElementById('valor').value = '';
+  }
+
+  function editarTransacao(index){
+
+    const transacao = transacoes[index];
+
+    const novaDescricao = prompt(
+      'Editar produto:',
+      transacao.descricao
+    );
+
+    if(novaDescricao === null) return;
+
+    const novoValor = prompt(
+      'Editar valor:',
+      transacao.valor
+    );
+
+    if(novoValor === null) return;
+
+    const valorConvertido = parseFloat(novoValor);
+
+    if(novaDescricao.trim() === '' || isNaN(valorConvertido) || valorConvertido <= 0){
+      alert('Dados inválidos!');
+      return;
+    }
+
+    transacoes[index].descricao = novaDescricao;
+    transacoes[index].valor = valorConvertido;
+
+    salvarDados();
+    atualizarResumo();
+    renderizarTransacoes();
+  }
+
+  atualizarResumo();
+  renderizarTransacoes();
+
+</script>
+
+</body>
+</html>
